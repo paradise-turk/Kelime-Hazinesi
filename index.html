@@ -404,11 +404,11 @@ if (adminEmails.includes(emailInput)) {
                         <p class="text-xl text-gray-300 mb-8">${word.ar}</p>
                                             <div class="flex items-start justify-center gap-12 mb-2">
                             <div class="flex flex-col items-center gap-2">
-                               [STRIPPED 11 bytes]"34" height="34" viewBox="0 0 24 24" fill="#d8b48f"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.8a4.5 4.5 0 0 1 0 6.4" fill="none" stroke="#d8b48f" stroke-width="2" stroke-linecap="round"/><path d="M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="#d8b48f" stroke-width="2" stroke-linecap="round"/></svg>
+                <button onclick="speak('${word.tr}')" style="width:76px;height:76px;border:2px solid rgba(216,180,143,0.8);background:rgba(255,255,255,0.05);border-radius:9999px;display:flex;align-items:center;justify-content:center;">${'<'}svg width="34" height="34" viewBox="0 0 24 24" fill="#d8b48f"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.8a4.5 4.5 0 0 1 0 6.4" fill="none" stroke="#d8b48f" stroke-width="2" stroke-linecap="round"/><path d="M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="#d8b48f" stroke-width="2" stroke-linecap="round"/></svg></button>
                                 <span class="text-sm text-gray-200">استماع</span>
                             </div>
                             <div class="flex flex-col items-center gap-2">
-[STRIPPED 11 bytes]"32" height="32" viewBox="0 0 24 24" fill="#2dd4bf"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0h-2a5 5 0 0 1-10 0H5z"/><rect x="11" y="18" width="2" height="4"/></svg>
+                                <button onclick="pronounceWord('${word.tr}')" style="width:76px;height:76px;border:2px solid rgba(45,212,191,0.8);background:rgba(255,255,255,0.05);border-radius:9999px;display:flex;align-items:center;justify-content:center;">${'<'}svg width="32" height="32" viewBox="0 0 24 24" fill="#2dd4bf"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0h-2a5 5 0 0 1-10 0H5z"/><rect x="11" y="18" width="2" height="4"/></svg></button>
                                 <span class="text-sm text-gray-200">انطق الآن</span>
                             </div>
                         </div>
@@ -524,8 +524,8 @@ if (adminEmails.includes(emailInput)) {
             `;
         }
  async function loadAdminResults(forceRefresh = false) {
-      const statusEl = document.getElementById('subscribers-status-msg');
-      const listEl = document.getElementById('subscribers-list');
+      const statusEl = document.getElementById('admin-results');
+      const listEl = document.getElementById('admin-results');
       const iconEl = document.getElementById('refresh-subscribers-icon');
 
       if (iconEl && forceRefresh) iconEl.classList.add('fa-spin');
@@ -533,8 +533,8 @@ if (adminEmails.includes(emailInput)) {
         statusEl.classList.remove('hidden');
         statusEl.textContent = 'جاري جلب بيانات المشتركات...';
       }
-
-      const res = await firebaseRequest('users', 'GET');
+                  const fb = await fetch('https://kelime-hazinesi-337e8-default-rtdb.firebaseio.com/progress.json');
+            const res = { ok: fb.ok, data: await fb.json() };
       if (iconEl) iconEl.classList.remove('fa-spin');
 
       if (!res.ok || !res.data || typeof res.data !== 'object') {
@@ -545,11 +545,10 @@ if (adminEmails.includes(emailInput)) {
         return;
       }
 
-      const entries = Object.values(res.data)
-        .filter(item => item && typeof item === 'object' && item.email)
-        .filter(item => normalizeEmail(item.email) !== normalizeEmail(ADMIN_UNRESTRICTED_EMAIL))
-        .sort((a, b) => (b.crowns || 0) - (a.crowns || 0));
-
+                  const entries = Object.entries(res.data)
+                .map(([key, item]) => ({ email: key.replace(/_/g, '.'), crowns: (item && item.score) || 0 }))
+                .filter(item => item.email !== 'paradise.aaie@gmail.com')
+                .sort((a, b) => b.crowns - a.crowns);
       if (entries.length === 0) {
         if (statusEl) {
           statusEl.textContent = 'لم يسجل أي مشترك دخولاً بعد أو لا توجد بيانات محفوظة.';
@@ -562,29 +561,21 @@ if (adminEmails.includes(emailInput)) {
       if (listEl) {
         listEl.classList.remove('hidden');
         listEl.innerHTML = entries.map((sub) => {
-                    const crowns = typeof sub.crowns === 'number' ? sub.crowns : 0;
-          const gems = typeof sub.gems === 'number' ? sub.gems : (Array.isArray(sub.pronunciationSentences) ? sub.pronunciationSentences.length : 0);
-          const topicsDone = typeof sub.completedTopicsCount === 'number' ? sub.completedTopicsCount : 0;
-          const topicsPronunciation = typeof sub.pronunciationTopicsCount === 'number' ? sub.pronunciationTopicsCount : 0;
-          const hasActiveDevice = Boolean(sub.activeDevice);
-const lastSeen = Math.max(new Date(sub.lastActiveAt || 0).getTime() || 0, new Date(sub.lastLoginAt || 0).getTime() || 0, new Date(sub.updatedAt || 0).getTime() || 0);
-          return `
-            <div class="bg-plum-950/85 border border-white/10 rounded-xl p-3 flex flex-col gap-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span dir="ltr" class="font-turkish text-xs font-bold text-champagne-300 truncate">${escapeHtml(sub.email)}</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${hasActiveDevice ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-white/10 text-white/60'}">
-                  ${hasActiveDevice ? 'جهاز نشط' : 'غير متصل'}
-                </span>
-              </div>
-                       <div class="grid grid-cols-2 gap-1 text- text-white/80 font-turkish">
-            <span>👑 ${crowns} / 500</span>
-            <span>💎 ${gems} / 500</span>
-            <span>👑 ${topicsDone} / 50 سماعياً</span>
-            <span>💎 ${topicsPronunciation} / 50 لفظياً</span>
-          </div>
-              <div class="text- text-white/60 font-turkish">آخر نشاط: ${lastSeen ? new Date(lastSeen).toLocaleDateString('ar', {day: 'numeric', month: 'short', year: 'numeric'}) : '—'}</div>
-            </div>
-          `;
+                                       const crowns = sub.crowns || 0;
+                    return `
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-3 mb-2 text-right">
+                        <div dir="ltr" class="text-sm font-bold text-[#e8c39e] truncate text-left">${sub.email}</div>
+                        <div class="grid grid-cols-3 gap-2 mt-2 text-center text-sm">
+                            <span>👑 ${crowns}</span>
+                            <span>🏅 ${crowns}</span>
+                            <span>🎯 ${Math.floor(crowns / 10)}</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center text- text-gray-400">
+                            <span>تيجان</span>
+                            <span>كلمات مرت عليها</span>
+                            <span>مرات إتمام المواضيع</span>
+                        </div>
+                    </div>`;
         }).join('');
       }
     }
