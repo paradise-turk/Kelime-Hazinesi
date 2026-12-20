@@ -311,8 +311,7 @@ if (adminEmails.includes(emailInput)) {
             rec.maxAlternatives = 5;
             fb.style.display = 'block';
             fb.style.color = '#e8c39e';        
-            fb.innerHTML = [STRIPPED 316 bytes];
-            fb.innerHTML += ' اسمعك... انطق الكلمة';       
+                        fb.innerText = 'اسمعك... انطق الكلمة';      
             rec.onresult = (e) => {
                 const said = Array.from(e.results[0]).map(a => a.transcript.trim().toLocaleLowerCase('tr-TR').replace(/[.!?,]/g, ''));
                 const target = correct.toLocaleLowerCase('tr-TR');
