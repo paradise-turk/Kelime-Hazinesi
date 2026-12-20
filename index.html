@@ -302,7 +302,46 @@ if (adminEmails.includes(emailInput)) {
                 setTimeout(showFinalVictory, 1200);
             }
         }
-
+                function pronounceWord(correct) {
+            const fb = document.getElementById('pron-feedback');
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) { fb.innerText = 'المايك غير مدعوم على هذا الجهاز'; return; }
+            const rec = new SR();
+            rec.lang = 'tr-TR';
+            rec.maxAlternatives = 5;
+            fb.style.color = '#e8c39e';
+            fb.innerText = '🎤 اسمعك... انطق الكلمة';
+            rec.onresult = (e) => {
+                const said = Array.from(e.results[0]).map(a => a.transcript.trim().toLocaleLowerCase('tr-TR').replace(/[.!?,]/g, ''));
+                const target = correct.toLocaleLowerCase('tr-TR');
+                const sim = (a, b) => {
+                    const d = Array.from({length: b.length + 1}, (_, i) => i);
+                    for (let i = 1; i <= a.length; i++) {
+                        let prev = d[0]; d[0] = i;
+                        for (let j = 1; j <= b.length; j++) {
+                            const t = d[j];
+                            d[j] = Math.min(d[j] + 1, d[j-1] + 1, prev + (a[i-1] === b[j-1] ? 0 : 1));
+                            prev = t;
+                        }
+                    }
+                    return 1 - d[b.length] / Math.max(a.length, b.length);
+                };
+                const best = Math.max(...said.map(s => sim(s, target)));
+                if (said.includes(target)) {
+                    fb.style.color = '#7ee2a8';
+                    fb.innerText = 'أحسنت! نطقك صحيح ✅';
+                } else if (best >= 0.8) {
+                    fb.style.color = '#7ee2a8';
+                    fb.innerText = `قريب جداً! الصح: ${correct} ✅`;
+                } else {
+                    fb.style.color = '#ffb3b3';
+                    fb.innerText = `حاول مرة ثانية، الصح: ${correct}`;
+                }
+            };
+            rec.onerror = () => { fb.innerText = 'لم أسمعك، حاول مرة ثانية'; };
+            rec.start();
+        }
+        
         function speak(text) {
             if (!window.speechSynthesis) return;
             window.speechSynthesis.cancel();
@@ -363,9 +402,15 @@ if (adminEmails.includes(emailInput)) {
                         </div>
                         <h3 class="text-4xl font-bold tracking-wider mb-2 gold-gradient">${word.tr}</h3>
                         <p class="text-xl text-gray-300 mb-8">${word.ar}</p>
-                        <button onclick="speak('${word.tr}')" class="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mb-12 hover:bg-white/20">
-                            <span class="text-2xl">🔊</span>
-                        </button>
+                                               <div class="flex items-center justify-center gap-4 mb-4">
+                            <button onclick="speak('${word.tr}')" class="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center hover:bg-white/20">
+                                <span class="text-2xl">🔊</span>
+                            </button>
+                            <button onclick="pronounceWord('${word.tr}')" class="bg-white/10 h-16 px-6 rounded-full flex items-center justify-center gap-2 hover:bg-white/20 font-bold">
+                                <span class="text-2xl">🎤</span> انطقها
+                            </button>
+                        </div>
+                        <p id="pron-feedback" class="text-sm font-bold mb-8 min-h-"></p>
                                                 <div class="grid grid-cols-2 gap-4 w-full">
                             <button onclick="prevWord()" ${wordIndex === 0 ? 'disabled' : ''} class="bg-white/10 text-white font-bold py-4 rounded-xl btn-bounce ${wordIndex === 0 ? 'opacity-30' : ''}">السابق</button>
                             <button onclick="checkAnswer('${word.tr}')" class="bg-gold-gradient text-[#4a2b4d] font-bold py-4 rounded-xl btn-bounce shadow-lg">التالي +1 👑</button>
@@ -420,12 +465,14 @@ if (adminEmails.includes(emailInput)) {
             updateNav('profile');
             mainContent.innerHTML = `
                 <div class="py-8">
-                                        <div class="flex flex-col items-center mb-8">
-                        <div class="w-24 h-24 rounded-full border-2 border-[#d8b48f] flex items-center justify-center text-6xl mb-4 text-[#d8b48f] font-bold">P</div>
-                        <h2 class="text-2xl font-bold text-white mb-1">ملفي الشخصي</h2>
-                        <pclass="text-base font-medium text-[#e8c39e] mb-3" dir="ltr">${localStorage.getItem("email") || ""}</p>
-                        <span class="bg-white/10 border border-white/10 rounded-full px-4 py-1 text-sm font-bold">🔥 ${currentScore >= 1000 ? 'السلطان اللغوي' : currentScore >= 700 ? 'أستاذ' : currentScore >= 400 ? 'متقدم جداً' : currentScore >= 200 ? 'متقدم' : 'مبتدئ'}</span>
-                    </div>
+         <div class="flex flex-col items-center mb-8">
+        <div class="w-24 h-24 rounded-full border-2 border-[#d8b48f] flex items-center justify-center mb-4">
+         <span class="text-5xl font-bold text-[#d8b48f] leading-none" style="transform: translateY(3px);">P</span>
+         </div>
+        <h2 class="text-2xl font-bold text-white mb-1">ملفي الشخصي</h2>
+        <p class="text-sm text-[#d8b48f] mb-3" dir="ltr">${localStorage.getItem("email") || ""}</p>
+        <span class="mx-auto flex items-center justify-center gap-2 bg-[#d8b48f]/10 border border-[#d8b48f]/60 text-[#e8c39e] rounded-full px-5 py-1.5 text-sm font-bold">🔥 ${currentScore >= 1000 ? 'السلطان اللغوي' : currentScore >= 700 ? 'أستاذ' : currentScore >= 400 ? 'متقدم جداً' : currentScore >= 200 ? 'متقدم' : 'مبتدئ'}</span>
+        </div>
                                        <div class="grid grid-cols-2 gap-4">
                         <div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10">
                             <span class="block text-4xl mb-2">👑</span>
