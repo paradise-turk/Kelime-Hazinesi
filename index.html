@@ -523,7 +523,71 @@ if (adminEmails.includes(emailInput)) {
                 </div>
             `;
         }
+ async function loadAdminResults(forceRefresh = false) {
+      const statusEl = document.getElementById('subscribers-status-msg');
+      const listEl = document.getElementById('subscribers-list');
+      const iconEl = document.getElementById('refresh-subscribers-icon');
 
+      if (iconEl && forceRefresh) iconEl.classList.add('fa-spin');
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.textContent = 'جاري جلب بيانات المشتركات...';
+      }
+
+      const res = await firebaseRequest('users', 'GET');
+      if (iconEl) iconEl.classList.remove('fa-spin');
+
+      if (!res.ok || !res.data || typeof res.data !== 'object') {
+        if (statusEl) {
+          statusEl.textContent = 'لا توجد بيانات مشتركات مسجلة في قاعدة البيانات بعد أو تعذر الوصول إليها.';
+        }
+        if (listEl) listEl.classList.add('hidden');
+        return;
+      }
+
+      const entries = Object.values(res.data)
+        .filter(item => item && typeof item === 'object' && item.email)
+        .filter(item => normalizeEmail(item.email) !== normalizeEmail(ADMIN_UNRESTRICTED_EMAIL))
+        .sort((a, b) => (b.crowns || 0) - (a.crowns || 0));
+
+      if (entries.length === 0) {
+        if (statusEl) {
+          statusEl.textContent = 'لم يسجل أي مشترك دخولاً بعد أو لا توجد بيانات محفوظة.';
+        }
+        if (listEl) listEl.classList.add('hidden');
+        return;
+      }
+
+      if (statusEl) statusEl.classList.add('hidden');
+      if (listEl) {
+        listEl.classList.remove('hidden');
+        listEl.innerHTML = entries.map((sub) => {
+                    const crowns = typeof sub.crowns === 'number' ? sub.crowns : 0;
+          const gems = typeof sub.gems === 'number' ? sub.gems : (Array.isArray(sub.pronunciationSentences) ? sub.pronunciationSentences.length : 0);
+          const topicsDone = typeof sub.completedTopicsCount === 'number' ? sub.completedTopicsCount : 0;
+          const topicsPronunciation = typeof sub.pronunciationTopicsCount === 'number' ? sub.pronunciationTopicsCount : 0;
+          const hasActiveDevice = Boolean(sub.activeDevice);
+const lastSeen = Math.max(new Date(sub.lastActiveAt || 0).getTime() || 0, new Date(sub.lastLoginAt || 0).getTime() || 0, new Date(sub.updatedAt || 0).getTime() || 0);
+          return `
+            <div class="bg-plum-950/85 border border-white/10 rounded-xl p-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span dir="ltr" class="font-turkish text-xs font-bold text-champagne-300 truncate">${escapeHtml(sub.email)}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${hasActiveDevice ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-white/10 text-white/60'}">
+                  ${hasActiveDevice ? 'جهاز نشط' : 'غير متصل'}
+                </span>
+              </div>
+                       <div class="grid grid-cols-2 gap-1 text- text-white/80 font-turkish">
+            <span>👑 ${crowns} / 500</span>
+            <span>💎 ${gems} / 500</span>
+            <span>👑 ${topicsDone} / 50 سماعياً</span>
+            <span>💎 ${topicsPronunciation} / 50 لفظياً</span>
+          </div>
+              <div class="text- text-white/60 font-turkish">آخر نشاط: ${lastSeen ? new Date(lastSeen).toLocaleDateString('ar', {day: 'numeric', month: 'short', year: 'numeric'}) : '—'}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
         function updateNav(page) {
             const home = document.getElementById('nav-home');
             const profile = document.getElementById('nav-profile');
