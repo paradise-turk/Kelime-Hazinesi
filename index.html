@@ -397,12 +397,15 @@ if (adminEmails.includes(emailInput)) {
                         </div>
                         <span class="text-[10px] opacity-50">${wordIndex+1}/10</span>
                     </div>
-                    <div class="flex flex-col items-center text-center">
-                        <div class="w-48 h-48 bg-white/5 rounded-3xl flex items-center justify-center text-7xl mb-8 card-shadow border border-white/10">
-                            ${word.img}
+                                       <div class="flex flex-col items-center text-center w-full">
+                        <div class="w-full flex flex-col items-center mb-6" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:28px;padding:24px 20px 20px;">
+                            <div class="w-48 h-48 bg-white/5 rounded-3xl flex items-center justify-center text-7xl mb-5 border border-white/10">
+                                ${word.img}
+                            </div>
+                            <h3 class="text-4xl font-bold tracking-wider mb-2 gold-gradient">${word.tr}</h3>
+                            <p class="text-xl text-gray-300">${word.ar}</p>
+                            <p id="pron-feedback" class="w-full text-sm font-bold leading-relaxed px-4 py-3 mt-4" style="display:none;background:rgba(90,55,45,0.55);border:1px solid rgba(216,180,143,0.35);border-radius:16px;"></p>
                         </div>
-                        <h3 class="text-4xl font-bold tracking-wider mb-2 gold-gradient">${word.tr}</h3>
-                        <p class="text-xl text-gray-300 mb-8">${word.ar}</p>
                                             <div class="flex items-start justify-center gap-12 mb-2">
                             <div class="flex flex-col items-center gap-2">
                 <button onclick="speak('${word.tr}')" style="width:76px;height:76px;border:2px solid rgba(216,180,143,0.8);background:rgba(255,255,255,0.05);border-radius:9999px;display:flex;align-items:center;justify-content:center;">${'<'}svg width="34" height="34" viewBox="0 0 24 24" fill="#d8b48f"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.8a4.5 4.5 0 0 1 0 6.4" fill="none" stroke="#d8b48f" stroke-width="2" stroke-linecap="round"/><path d="M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="#d8b48f" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -413,7 +416,6 @@ if (adminEmails.includes(emailInput)) {
                                 <span class="text-sm text-gray-200">انطق الآن</span>
                             </div>
                         </div>
-                        <p id="pron-feedback" class="text-sm font-bold mb-6 min-h-"></p>
                                                                        <div class="grid grid-cols-2 gap-4 w-full">
                             <button onclick="prevWord()" ${wordIndex === 0 ? 'disabled' : ''} class="bg-transparent border-2 border-[#d8b48f]/70 text-white font-bold text-lg py-4 rounded-2xl ${wordIndex === 0 ? 'opacity-30' : ''}">السابق</button>
                             <button onclick="checkAnswer('${word.tr}')" class="bg-gradient-to-b from-[#e8c39e] to-[#d8b48f] text-[#4a2b4d] font-bold text-lg py-4 rounded-2xl shadow-lg">التالي (+1 تاج)</button>
