@@ -366,11 +366,15 @@ if (adminEmails.includes(emailInput)) {
                         <button onclick="speak('${word.tr}')" class="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mb-12 hover:bg-white/20">
                             <span class="text-2xl">🔊</span>
                         </button>
-                        <div class="grid grid-cols-1 gap-4 w-full">
-                            <button onclick="checkAnswer('${word.tr}')" class="bg-gold-gradient text-[#4a2b4d] font-bold py-4 rounded-xl btn-bounce shadow-lg">تخطي / التالي</button>
+                                                <div class="grid grid-cols-2 gap-4 w-full">
+                            <button onclick="prevWord()" ${wordIndex === 0 ? 'disabled' : ''} class="bg-white/10 text-white font-bold py-4 rounded-xl btn-bounce ${wordIndex === 0 ? 'opacity-30' : ''}">السابق</button>
+                            <button onclick="checkAnswer('${word.tr}')" class="bg-gold-gradient text-[#4a2b4d] font-bold py-4 rounded-xl btn-bounce shadow-lg">التالي +1 👑</button>
                         </div>
                     </div>
                 `;
+            };
+            window.prevWord = () => {
+                if (wordIndex > 0) { wordIndex--; renderWord(); }
             };
             window.checkAnswer = (correct) => {
                 updateScore(1);
@@ -427,23 +431,45 @@ if (adminEmails.includes(emailInput)) {
                             <p class="text-xs text-gray-400">إجمالي التيجان</p>
                             <p class="text-2xl font-bold gold-gradient">${currentScore} 👑</p>
                         </div>
-                        <div class="text-right">
+                                               <div class="text-right">
                             <p class="text-xs text-gray-400">المستوى</p>
-                            <p class="font-bold">${currentScore > 400 ? 'أستاذ' : currentScore > 200 ? 'متقدم' : 'مبتدئ'}</p>
+                            <p class="font-bold">${currentScore >= 1000 ? 'السلطان اللغوي 👑' : currentScore >= 700 ? 'أستاذ' : currentScore >= 400 ? 'متقدم جداً' : currentScore >= 200 ? 'متقدم' : 'مبتدئ'}</p>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div class="bg-white/5 p-4 rounded-xl text-center border border-white/5">
                             <span class="block text-2xl mb-1">🎯</span>
-                            <span class="text-[10px] text-gray-400 uppercase">المواضيع</span>
-                            <span class="block font-bold">${Math.floor(currentScore/10)} / 50</span>
+                            <span class="text- text-gray-400 uppercase">مرات إتمام المواضيع</span>
+                            <span class="block font-bold" dir="ltr">${Math.floor(currentScore/10)}</span>
                         </div>
                         <div class="bg-white/5 p-4 rounded-xl text-center border border-white/5">
                             <span class="block text-2xl mb-1">🏅</span>
-                            <span class="text-[10px] text-gray-400 uppercase">الكلمات</span>
-                            <span class="block font-bold">${currentScore} / 500</span>
+                            <span class="text- text-gray-400 uppercase">كلمات مرت عليها</span>
+                            <span class="block font-bold" dir="ltr">${currentScore}</span>
                         </div>
                     </div>
+                                          <div class="bg-white/5 rounded-2xl p-6 mt-4 border border-white/10 text-right">
+                        <h3 class="font-bold gold-gradient mb-4">كيف تتقدم في القاموس؟</h3>
+
+                        <p class="text-sm text-gray-300 leading-relaxed mb-4">
+                            <span class="text-white font-bold">👑 التيجان</span><br>
+                            كل كلمة تمر عليها وتضغط «التالي» تأخذ تاجاً واحداً.
+                        </p>
+
+                        <p class="text-sm text-gray-300 leading-relaxed mb-4">
+                            <span class="text-white font-bold">🔁 التكرار</span><br>
+                            يمكنك تكرار الكلمات والمواضيع أكثر من مرة، والتيجان تستمر بالزيادة حتى بعد إتمام الكلمات الـ 500.
+                        </p>
+
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            <span class="text-white font-bold">🔊 الاستماع</span><br>
+                            اضغط زر الصوت لسماع نطق الكلمة، وكرريها بصوت عالٍ قبل الانتقال للكلمة التالية.
+                        </p>
+                    </div> 
+                                        ${localStorage.getItem("email") === "paradise.aaie@gmail.com" ? `
+                    <button onclick="loadAdminResults()" class="w-full mt-8 bg-white/10 text-white font-bold py-4 rounded-xl border border-white/10">📊 متابعة تقدم المشتركات</button>
+                    <div id="admin-results" class="mt-4"></div>
+                    ` : ""}
                     <button onclick="logout()" class="w-full mt-8 text-red-400 text-sm opacity-50">تسجيل الخروج</button>
                 </div>
             `;
