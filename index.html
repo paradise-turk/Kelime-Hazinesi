@@ -402,15 +402,13 @@ if (adminEmails.includes(emailInput)) {
                         </div>
                         <h3 class="text-4xl font-bold tracking-wider mb-2 gold-gradient">${word.tr}</h3>
                         <p class="text-xl text-gray-300 mb-8">${word.ar}</p>
-                                                                      <div class="flex items-start justify-center gap-12 mb-2">
+                                            <div class="flex items-start justify-center gap-12 mb-2">
                             <div class="flex flex-col items-center gap-2">
-                                <button onclick="speak('${word.tr}')" class="w- h- rounded-full border-2 border-[#d8b48f]/80 bg-white/5 flex items-center justify-center"[STRIPPED 49 bytes]"34" height="34" viewBox="0 0 24 24" fill="#d8b48f"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.8a4.5 4.5 0 0 1 0 6.4" fill="none" stroke="#d8b48f" stroke-width="2" stroke-linecap="round"/><path d="M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="#d8b48f" stroke-width="2" stroke-linecap="round"/></svg>
-                                </button>
+                                <button onclick="speak('${word.tr}')" style="width:76px;height:76px;border:2px solid rgba(216,180,143,0.8);background:rgba(255,255,255,0.05);border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:30px;">🔊</button>
                                 <span class="text-sm text-gray-200">استماع</span>
                             </div>
                             <div class="flex flex-col items-center gap-2">
-                                <button onclick="pronounceWord('${word.tr}')" class="w- h- rounded-full border-2 border-[#2dd4bf]/80 bg-white/5 flex items-center justify-center"[STRIPPED 49 bytes]"32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#2dd4bf" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
-                                </button>
+                                <button onclick="pronounceWord('${word.tr}')" style="width:76px;height:76px;border:2px solid rgba(45,212,191,0.8);background:rgba(255,255,255,0.05);border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:30px;">🎤</button>
                                 <span class="text-sm text-gray-200">انطق الآن</span>
                             </div>
                         </div>
