@@ -351,6 +351,9 @@ if (adminEmails.includes(emailInput)) {
                     fb.innerText = `حاول مرة ثانية، الصح: ${correct}`;
                 }
             };
+                       const pbtn = document.querySelector('[onclick*="pronounceWord"]');
+            if (pbtn) pbtn.classList.add('listening-pulse');
+            rec.onend = () => { if (pbtn) pbtn.classList.remove('listening-pulse'); };
             rec.onerror = () => { fb.innerText = 'لم أسمعك، حاول مرة ثانية'; };
             rec.start();
         }
