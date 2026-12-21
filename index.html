@@ -354,16 +354,18 @@ if (adminEmails.includes(emailInput)) {
             rec.onerror = () => { fb.innerText = 'لم أسمعك، حاول مرة ثانية'; };
             rec.start();
         }
-        
-        function speak(text) {
+               function speak(text) {
             if (!window.speechSynthesis) return;
             window.speechSynthesis.cancel();
+            const btn = document.querySelector('[onclick*="speak("]');
+            if (btn) btn.classList.add('speaking-pulse');
             const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'tr-TR'; 
+            utterance.lang = 'tr-TR';
             utterance.rate = 0.85;
+            utterance.onend = () => { if (btn) btn.classList.remove('speaking-pulse'); };
+            utterance.onerror = () => { if (btn) btn.classList.remove('speaking-pulse'); };
             window.speechSynthesis.speak(utterance);
-        }
-
+        } 
         function showMessage(type, text) {
             const box = document.getElementById('msg-box');
             const icon = document.getElementById('msg-icon');
