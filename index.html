@@ -310,8 +310,8 @@ if (adminEmails.includes(emailInput)) {
             rec.lang = 'tr-TR';
             rec.maxAlternatives = 5;
             fb.style.display = 'block';
-            fb.style.color = '#e8c39e';        
-            fb.innerText = 'اسمعك... انطق الكلمة';      
+            fb.style.color = '#2ee6b8';   
+                        fb.innerHTML = '<' + 'svg width="22" height="22" viewBox="0 0 24 24" fill="#2ee6b8" style="display:inline-block;vertical-align:-5px;margin-left:6px;"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0h-2a5 5 0 0 1-10 0H5z"/><rect x="11" y="18" width="2" height="4"/></' + 'svg>' + 'اسمعك... انطق الكلمة';     
             rec.onresult = (e) => {
                 const said = Array.from(e.results[0]).map(a => a.transcript.trim().toLocaleLowerCase('tr-TR').replace(/[.!?,]/g, ''));
                 const target = correct.toLocaleLowerCase('tr-TR');
@@ -335,7 +335,7 @@ if (adminEmails.includes(emailInput)) {
                     fb.style.color = '#7ee2a8';
                     fb.innerText = `قريب جداً! الصح: ${correct} ✅`;
                 } else {
-                    fb.style.color = '#ffb3b3';
+                fb.style.color = '#ffffff';
                     fb.innerText = `حاول مرة ثانية، الصح: ${correct}`;
                 }
             };
@@ -401,9 +401,8 @@ if (adminEmails.includes(emailInput)) {
                         <div class="w-full flex flex-col items-center mb-6" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:28px;padding:24px 20px 20px;">
                             <div class="w-48 h-48 bg-white/5 rounded-3xl flex items-center justify-center text-7xl mb-5 border border-white/10">
                                 ${word.img}
-                            </div>
-                            <h3 class="text-4xl font-bold tracking-wider mb-2 gold-gradient">${word.tr}</h3>
-                            <p class="text-xl text-gray-300">${word.ar}</p>
+                         <h3 class="font-bold mb-2" style="color:#eed3a8;font-size:44px;line-height:1.15;letter-spacing:1px;">${word.tr}</h3>
+                            <p class="font-medium" style="color:#ffffff;font-size:28px;line-height:1.4;">${word.ar}</p>
                             <p id="pron-feedback" class="w-full text-sm font-bold leading-relaxed px-4 py-3 mt-4" style="display:none;background:rgba(90,55,45,0.55);border:1px solid rgba(216,180,143,0.35);border-radius:16px;"></p>
                         </div>
                                             <div class="flex items-start justify-center gap-12 mb-2">
