@@ -310,7 +310,9 @@ let completedTopics = {};
         let safeEmail = email.replace(/\./g, "_");
         fetch(`https://kelime-hazinesi-337e8-default-rtdb.firebaseio.com/progress/${safeEmail}.json`, {
             method: "PATCH",
-           body: JSON.stringify({ score: currentScore, completedTopics: completedTopics, lastSeen: Date.now() })
+           const payload = { score: currentScore, lastSeen: Date.now() };
+if (Object.keys(completedTopics).length) payload.completedTopics = completedTopics;
+body: JSON.stringify(payload)
         });
     }
             if (currentScore > 0 && currentScore % 500 === 0) {
