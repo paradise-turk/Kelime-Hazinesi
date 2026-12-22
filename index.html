@@ -299,7 +299,7 @@ if (adminEmails.includes(emailInput)) {
                 btn.disabled = false;
             }
         }
-
+let completedTopics = {};
         function updateScore(points) {
             currentScore += points;
             localStorage.setItem('paradise_score', currentScore);
@@ -310,7 +310,7 @@ if (adminEmails.includes(emailInput)) {
         let safeEmail = email.replace(/\./g, "_");
         fetch(`https://kelime-hazinesi-337e8-default-rtdb.firebaseio.com/progress/${safeEmail}.json`, {
             method: "PATCH",
-            body: JSON.stringify({ score: currentScore, lastSeen: Date.now() })
+           body: JSON.stringify({ score: currentScore, completedTopics: completedTopics, lastSeen: Date.now() })
         });
     }
             if (currentScore > 0 && currentScore % 500 === 0) {
@@ -395,6 +395,7 @@ if (adminEmails.includes(emailInput)) {
                    ${data.map((cat, i) => `
                         <div onclick="startLesson('${cat.id}')" class="category-card relative rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer bg-white/5">
            <span class="absolute top-2.5 right-2.5 font-turkish text-[11px] font-bold text-white/40">${String(i + 1).padStart(2, '0')}</span>
+           ${completedTopics[cat.id] ? '<span class="absolute top-2.5 left-2.5 text-sm">👑</span>' : ''}
 <span style="font-size:46px;line-height:1.1;margin-bottom:10px;">${cat.icon}</span>
                                             
                             <span class="font-bold" style="color:#ffffff;font-size:18px;line-height:1.4;">${cat.title}</span>
@@ -454,7 +455,7 @@ if (adminEmails.includes(emailInput)) {
                 setTimeout(() => {
                     wordIndex++;
                     if(wordIndex < 10) renderWord();
-                    else showCompletion(category.title);
+                   else { completedTopics[category.id] = true; updateScore(0); showCompletion(category.title); }
                 }, 1000);
             };
             renderWord();
@@ -533,6 +534,7 @@ if (adminEmails.includes(emailInput)) {
 
                             <p class="font-bold mb-2" style="color:#eed3a8;font-size:17px;">👑 التيجان</p>
                             <p class="leading-relaxed mb-4" style="color:#e8e0ec;font-size:15px;">كل كلمة تمر عليها وتضغط «التالي» تأخذ تاجاً واحداً.</p>
+                            <p class="leading-relaxed mb-4" style="color:#d8d0dc;font-size:15px;">وعند إنهاء التدرب على كلمات موضوع، سيظهر تاج أعلى يساره لتعرف أين وصلت.</p>
 
                             <p class="font-bold mb-2" style="color:#ffffff;font-size:17px;">🔁 التكرار</p>
                             <p class="leading-relaxed" style="color:#e8e0ec;font-size:15px;">يمكنك تكرار الكلمات والمواضيع أكثر من مرة، والتيجان تستمر بالزيادة حتى بعد إتمام الكلمات الـ 500.</p>
@@ -640,6 +642,8 @@ if (adminEmails.includes(emailInput)) {
     .then(res => res.json())
     .then(data => {
      currentScore = data?.score || 0;
+        completedTopics = data?.completedTopics || {};
+if (document.querySelector('.category-card')) showCategories();
      scoreDisplay.innerText = currentScore;
      localStorage.setItem('paradise_score' , currentScore)
     });
