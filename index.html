@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paradise Türk - تعلم اللغة التركية</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-purple: #4a2b4d;
@@ -15,7 +15,7 @@
         }
 
         body {
-            font-family: 'Tajawal', sans-serif;
+            font-family: 'Cairo', sans-serif;
             background-color: var(--primary-purple);
             color: var(--white);
             margin: 0;
@@ -91,6 +91,9 @@
         }
         .speaking-pulse { animation: pulseRing 1.2s infinite; }
         .listening-pulse { animation: micPulse 1.1s infinite; }
+                .font-turkish {
+            font-family: 'Inter', sans-serif;
+        }
     </style>
 </head>
 <body>
@@ -389,11 +392,13 @@ if (adminEmails.includes(emailInput)) {
                     <p class="text-gray-400 text-sm">ابدأ رحلة التعلم واحصد التيجان (50 موضوع)</p>
                 </div>
                 <div class="grid grid-cols-2 gap-4 pb-12 custom-scrollbar overflow-y-auto max-h-">
-                    ${data.map(cat => `
-                        <div onclick="startLesson('${cat.id}')" class="category-card rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer bg-white/5">
-                 <span style="font-size:46px;line-height:1.1;margin-bottom:10px;">${cat.icon}</span>                            
+                   ${data.map((cat, i) => `
+                        <div onclick="startLesson('${cat.id}')" class="category-card relative rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer bg-white/5">
+           <span class="absolute top-2.5 right-2.5 font-turkish text-[11px] font-bold text-white/40">${String(i + 1).padStart(2, '0')}</span>
+<span style="font-size:46px;line-height:1.1;margin-bottom:10px;">${cat.icon}</span>
+                                            
                             <span class="font-bold" style="color:#ffffff;font-size:18px;line-height:1.4;">${cat.title}</span>
-                     <span style="color:#eed3a8;font-size:15px;font-weight:700;margin-top:4px;">${cat.titleTr || ''}</span>
+                     <span class="font-turkish" style="color:#eed3a8;font-size:15px;font-weight:700;margin-top:4px;">${cat.titleTr || ''}</span>
                         </div>
                     `).join('')}
                 </div>
@@ -419,7 +424,7 @@ if (adminEmails.includes(emailInput)) {
                             <div class="w-48 h-48 bg-white/5 rounded-3xl flex items-center justify-center text-7xl mb-5 border border-white/10">
                                 ${word.img}
                              </div>
-                         <h3 class="font-bold mb-2" style="color:#eed3a8;font-size:44px;line-height:1.15;letter-spacing:1px;">${word.tr}</h3>
+                         <h3 class="font-bold font-turkish mb-2" style="color:#eed3a8;font-size:44px;line-height:1.15;letter-spacing:1px;">${word.tr}</h3>
                             <p class="font-medium" style="color:#ffffff;font-size:28px;line-height:1.4;">${word.ar}</p>
                             <p id="pron-feedback" class="w-full text-sm font-bold leading-relaxed px-4 py-3 mt-4" style="display:none;background:rgba(90,55,45,0.55);border:1px solid rgba(216,180,143,0.35);border-radius:16px;"></p>
                         </div>
