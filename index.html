@@ -457,7 +457,12 @@ fetch(`https://kelime-hazinesi-337e8-default-rtdb.firebaseio.com/progress/${safe
                 setTimeout(() => {
                     wordIndex++;
                     if(wordIndex < 10) renderWord();
-                   else { completedTopics[category.id] = true; updateScore(0); showCompletion(category.title); }
+                  else {
+    completedTopics[category.id] = true;
+    const em = localStorage.getItem("email");
+    if (em) fetch(`https://kelime-hazinesi-337e8-default-rtdb.firebaseio.com/progress/${em.replace(/\./g, "_")}/completedTopics/${category.id}.json`, { method: "PUT", body: "true" });
+    showCompletion(category.title);
+}
                 }, 1000);
             };
             renderWord();
