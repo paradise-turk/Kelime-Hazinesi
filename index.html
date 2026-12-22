@@ -110,7 +110,6 @@
             <div class="crown-icon text-5xl mb-4">👑</div>
             <h2 class="text-xl font-bold gold-gradient mb-2 uppercase">دخول خاص لطلاب باراديس ترك فقط</h2>
             <p class="text-gray-400 text-sm mb-6">أدخل البريد المسجل لتفعيل رحلتك</p>
-            
             <input type="email" id="user-email" placeholder="البريد الإلكتروني" 
                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl mb-4 text-center text-white focus:border-accent-gold outline-none shadow-inner">
             
@@ -126,8 +125,8 @@
         
         <header class="flex justify-between items-center py-6">
             <div class="flex flex-col">
-                <h1 class="text-2xl font-bold tracking-tighter uppercase leading-none">PARADISE<span class="text-[#c28d75]">TÜRK</span></h1>
-                <p class="text-[10px] text-gray-300 tracking-[0.2em]">LANGUAGE EDUCATION</p>
+                <h1 class="text-2xl font-extrabold text-white leading-snug">👑 بارادايس ترك</h1>
+<p class="text-base font-bold leading-snug" style="color:#eed3a8;">قاموس كنز الكلمات</p>
             </div>
             <div class="bg-white/10 p-2 rounded-full flex items-center gap-2 px-3 border border-white/20">
                 <span class="text-sm font-bold" id="score-display">0</span>
@@ -508,22 +507,22 @@ fetch(`https://kelime-hazinesi-337e8-default-rtdb.firebaseio.com/progress/${safe
         <p class="text-sm text-[#d8b48f] mb-3" dir="ltr">${localStorage.getItem("email") || ""}</p>
         <span class="mx-auto flex items-center justify-center gap-2 bg-[#d8b48f]/10 border border-[#d8b48f]/60 text-[#e8c39e] rounded-full px-5 py-1.5 text-sm font-bold">🔥 ${currentScore >= 1000 ? 'السلطان اللغوي' : currentScore >= 700 ? 'أستاذ' : currentScore >= 400 ? 'متقدم جداً' : currentScore >= 200 ? 'متقدم' : 'مبتدئ'}</span>
         </div>
-                                       <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10">
-                            <span class="block text-4xl mb-2">👑</span>
-                            <span class="block text-3xl font-bold text-[#e8c39e]" dir="ltr">${currentScore}</span>
-                                                        <span class="block" style="color:#ffffff;font-size:15px;font-weight:600;margin-top:4px;">مجموع التيجان</span>
-                        </div>
-                        <div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10">
-                            <span class="block text-4xl mb-2">🏅</span>
-                            <span class="block text-3xl font-bold text-[#7ee2a8]" dir="ltr">${currentScore}</span>
-                                                       <span class="block" style="color:#ffffff;font-size:15px;font-weight:600;margin-top:4px;">كلمات مررت عليها</span>
-                        </div>
-                        <div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10">
-                            <span class="block text-4xl mb-2">🎯</span>
-                            <span class="block text-3xl font-bold text-[#8ecbff]" dir="ltr">${Math.floor(currentScore/10)}</span>
-                                                       <span class="block" style="color:#ffffff;font-size:15px;font-weight:600;margin-top:4px;">مرات إتمام المواضيع</span>
-                        </div>
+        <div class="grid grid-cols-2 gap-4">
+<div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10">
+<span class="block text-4xl mb-2">👑</span>
+<span class="block text-3xl font-bold text-[#e8c39e]" dir="ltr">${currentScore}</span>
+<span class="block" style="color:#ffffff;font-size:15px;font-weight:600;margin-top:4px;">مجموع التيجان</span>
+</div>
+                                       <div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10">
+<span class="block text-4xl mb-2">🎯</span>
+<span class="block text-3xl font-bold text-[#8ecbff]" dir="ltr">${Math.floor(currentScore/10)}</span>
+<span class="block" style="color:#ffffff;font-size:15px;font-weight:600;margin-top:4px;">مرات إتمام المواضيع</span>
+</div>
+<div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10">
+<span class="block text-4xl mb-2">🏅</span>
+<span class="block text-3xl font-bold text-[#7ee2a8]" dir="ltr">${Object.keys(completedTopics).length} / 50</span>
+<span class="block" style="color:#ffffff;font-size:15px;font-weight:600;margin-top:4px;">مواضيع منتهية</span>
+</div>
                         <div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10">
                             <span class="block text-4xl mb-2">🔥</span>
                             <span class="block text-3xl font-bold text-[#ffb3d9]" dir="ltr">${currentScore >= 1000 ? 0 : currentScore >= 700 ? 1000 - currentScore : currentScore >= 400 ? 700 - currentScore : currentScore >= 200 ? 400 - currentScore : 200 - currentScore}</span>
