@@ -649,6 +649,7 @@ fetch(`https://kelime-hazinesi-337e8-default-rtdb.firebaseio.com/progress/${safe
     .then(data => {
      currentScore = data?.score || 0;
         completedTopics = data?.completedTopics || {};
+        fetch("https://kelime-hazinesi-337e8-default-rtdb.firebaseio.com/progress/" + safeEmail + ".json", { method: "PATCH", body: JSON.stringify(data ? { lastSeen: Date.now() } : { score: 0, lastSeen: Date.now() }) });
 if (document.querySelector('.category-card')) showCategories();
      scoreDisplay.innerText = currentScore;
      localStorage.setItem('paradise_score' , currentScore)
